@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NicoStop - Premium Smoke Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="glass-container">
+        <header>
+            <h1>NicoStop</h1>
+            <p id="current-date">Vandaag, 7 Januari</p>
+        </header>
+
+        <section class="dashboard">
+            <div class="card status-card">
+                <h2>Huidige Status</h2>
+                <div class="timer-container">
+                    <div class="timer-ring">
+                        <svg class="progress-ring" width="220" height="220">
+                            <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="12"
+                                fill="transparent" r="98" cx="110" cy="110" />
+                            <circle id="progress-circle" class="progress-ring__circle" stroke="#00f260"
+                                stroke-width="12" fill="transparent" r="98" cx="110" cy="110" />
+                        </svg>
+                        <div class="timer-text">
+                            <span id="timer-display">00:00:00</span>
+                            <span class="label">Sinds laatste sigaret</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Action: Added real-time clock below ring -->
+                <div id="realtime-clock" class="clock-display">--:--</div>
+            </div>
+
+            <div class="stats-row">
+                <div class="card stat-card">
+                    <h3>Dagelijks Doel</h3>
+                    <p id="goal-display" class="highlight">60 min</p>
+                    <span class="subtext">Wordt morgen +1 min</span>
+                </div>
+                <div class="card stat-card">
+                    <h3>Totale Stops</h3>
+                    <p id="count-display" class="highlight">0</p>
+                </div>
+            </div>
+
+            <div class="action-area">
+                <button id="smoke-btn" class="glow-on-hover">
+                    <span class="icon">🚬</span> IK ROOK NU
+                </button>
+            </div>
+        </section>
+
+        <footer>
+            <div class="history-preview">
+                <h3>Laatste Activiteit</h3>
+                <ul id="history-list">
+                    <!-- History items will be injected here -->
+                    <li class="empty-state">Nog geen data...</li>
+                </ul>
+            </div>
+        </footer>
+    </main>
+    <script src="app.js"></script>
+</body>
+
+</html>
